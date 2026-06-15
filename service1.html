@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регрессия в прошлые жизни | Регрессионная терапия</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Фон для страницы услуги */
+        body.page-service {
+            background: url('Стихи.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Затемняющий слой поверх фото */
+        body.page-service::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 0;
+        }
+
+        body.page-service header,
+        body.page-service nav,
+        body.page-service main,
+        body.page-service footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        body.page-service header {
+            background: rgba(45, 106, 79, 0.85);
+        }
+
+        body.page-service nav {
+            background: rgba(27, 67, 50, 0.9);
+        }
+
+        body.page-service footer {
+            background: rgba(27, 67, 50, 0.85);
+        }
+
+        /* Контент страницы */
+        .service-content {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            margin-top: 20px;
+        }
+
+        /* Фото в верхнем левом углу */
+        .photo-top-left {
+            position: absolute;
+            top: -50px;
+            left: -30px;
+            width: 150px;
+            height: 150px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid rgba(233, 196, 106, 0.6);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            z-index: 10;
+        }
+
+        .photo-top-left img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Фото в нижнем правом углу */
+        .photo-bottom-right {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid rgba(233, 196, 106, 0.6);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            z-index: 10;
+        }
+
+        .photo-bottom-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Чтобы текст не заезжал под фото */
+        .service-content {
+            padding-top: 80px;
+            padding-bottom: 60px;
+        }
+
+        .service-content h2 {
+            color: #f9f6d0;
+            border-left: 5px solid #e9c46a;
+            padding-left: 20px;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .service-content h3 {
+            color: #f9f6d0;
+            margin: 40px 0 20px 0;
+            font-size: 1.5em;
+        }
+
+        .service-content p {
+            color: #f0f0f0;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .service-content .quote {
+            font-style: italic;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            border-left: 4px solid #e9c46a;
+            font-size: 1.15em;
+            color: #f9f6d0;
+        }
+
+        .service-content .author {
+            margin-top: 15px;
+            text-align: right;
+            font-style: normal;
+            color: #e9c46a;
+        }
+
+        .service-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-content li {
+            color: #f0f0f0;
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .service-content li::before {
+            content: "🌀";
+            position: absolute;
+            left: 0;
+            color: #e9c46a;
+        }
+
+        .service-content .dot-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-content .dot-list li::before {
+            content: "🔹";
+        }
+
+        .price-block {
+            background: rgba(233, 196, 106, 0.2);
+            border: 1px solid rgba(233, 196, 106, 0.5);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .price-block .price {
+            font-size: 2.2em;
+            color: #e9c46a;
+            font-weight: bold;
+        }
+
+        .price-block p {
+            margin: 10px 0 0 0;
+        }
+
+        .btn-back {
+            display: inline-block;
+            background: rgba(82, 183, 136, 0.8);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-back:hover {
+            background: rgba(45, 106, 79, 0.9);
+            transform: scale(1.02);
+        }
+
+        .btn-record {
+            display: inline-block;
+            background: rgba(231, 111, 81, 0.8);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-left: 15px;
+        }
+
+        .btn-record:hover {
+            background: rgba(201, 90, 58, 0.9);
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 768px) {
+            .service-content {
+                padding: 20px;
+                padding-top: 100px;
+                padding-bottom: 80px;
+            }
+            .photo-top-left {
+                width: 90px;
+                height: 90px;
+                top: -20px;
+                left: -10px;
+            }
+            .photo-bottom-right {
+                width: 90px;
+                height: 90px;
+                bottom: -20px;
+                right: -10px;
+            }
+            .service-content h2 {
+                font-size: 1.5em;
+            }
+            .btn-record, .btn-back {
+                display: block;
+                margin: 10px 0;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body class="page-service">
+    <header>
+        <div class="container">
+            <h1>🌌 Случайности не случайны</h1>
+            <p>Психолог-практик по Регрессионной терапии</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <a href="index.html">Главная</a>
+            <a href="about.html">О себе</a>
+            <a href="services.html">Услуги</a>
+            <a href="questionnaire.html">Анкета</a>
+            <a href="poems.html">Стихи</a>
+            <a href="meditations.html">Медитации</a>
+            <a href="reviews.html">Отзывы</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="service-content">
+            <!-- Фото в верхнем левом углу -->
+            <div class="photo-top-left">
+                <img src="Регрессия 2.jpg" alt="Регрессия">
+            </div>
+
+            <!-- Фото в нижнем правом углу -->
+            <div class="photo-bottom-right">
+                <img src="Регрессия 1.jpg" alt="Путь к себе">
+            </div>
+
+            <h2>🌀 Сеансы регрессии в прошлые жизни</h2>
+            
+            <div class="quote">
+                «Воздух плотный. Он будто дышит вместе с тобой. В нём — влага древней памяти и тонкие искры, сверкающие, как свет звёзд, ускользающих в тумане. Пространство вокруг оживает, едва ты закрываешь глаза»
+                <div class="author">— Регрессия как путь к исцелению</div>
+            </div>
+
+            <p>Сеанс регрессии в прошлые жизни — это не просто техника. Это врата. Переход. Погружение в иные пласты времени, в иные жизни, в истинные поля твоей Души.</p>
+
+            <p>Всё начинается мягко. Ты устраиваешься удобно. Дыхание замедляется. Шумы привычного мира начинают растворяться, а мысли больше не шумят — они становятся фоном, уходят в глубину, позволяя погрузиться еще глубже.</p>
+
+            <p>Ты идёшь туда, где хранится всё:</p>
+            <ul>
+                <li>Кто ты на самом деле?</li>
+                <li>Почему ты оказался(лась) именно здесь, в этом теле, в этой эпохе?</li>
+                <li>Какой урок тебе нужно пройти, чтобы вырасти?</li>
+            </ul>
+
+            <p>Может быть, ты почувствуешь, как воздух вокруг становится гуще, будто ты вошёл(а) в подземный мир, где странные растения источают магическую влагу. А может быть, увидишь себя светящимся существом, не идущим — а скользящим по пространству, тело которого почти прозрачно, а внутренний свет меняется от чувства к чувству.</p>
+
+            <p>Это нормально. Сеанс регрессии в прошлые жизни — это не «игра в прошлое», это способ вернуть себе ту часть души, которая осталась где-то там — в незавершённом опыте, в забытом решении, в несказанном слове.</p>
+
+            <p>Ты не просто вспоминаешь — ты перепроживаешь. Ты чувствуешь — и это знание больше не в голове, оно в клетках, в дыхании, в глубоком «ах вот оно как!» — именно эта фраза присутствует после проделанной работы.</p>
+
+            <h3>Как часто можно погружаться?</h3>
+            <p>Регрессия — это как работа со слоями. Один слой — один шаг. Один ответ — одна разгаданная загадка.</p>
+            <p>Кому-то достаточно одного сеанса, чтобы найти причину глубокой тревоги и распаковка может продолжаться еще некоторое время, все индивидуально. Кто-то возвращается снова, чтобы пройти дальше, к новым глубинам.</p>
+            <p>Это как путешествие по своему личному звездному пути — каждый шаг раскрывает новые горизонты.</p>
+
+            <p>И да, именно в таких сессиях приходят ответы на самые важные вопросы:</p>
+            <ul>
+                <li>Кто я?</li>
+                <li>Почему я постоянно сталкиваюсь с этим?</li>
+                <li>Что хочет сказать мне моя душа?</li>
+            </ul>
+
+            <h3>Что даёт этот метод?</h3>
+            <p>Шаг за шагом пространство начинает меняться. И ты — уже не просто зритель, а участник, свидетель и творец. Уникальность метода в том, что он даёт ответы не извне, а изнутри. Не психолог, не учитель, не терапевт диктует тебе, что делать. Ты сам(а) вспоминаешь. Осознаёшь. Принимаешь. Исцеляешь.</p>
+            <p>Именно поэтому исцеление становится не вмешательством, а возвращением. К себе. К своей памяти. К своей силе Духа!</p>
+
+            <h3>Клиенты после сессий говорят:</h3>
+            <ul>
+                <li>«Я почувствовал(а) своё предназначение, как будто его давно знала»</li>
+                <li>«Ушёл страх. Осталось спокойствие»</li>
+                <li>«Теперь я понимаю, почему я выбрал(а) именно этих родителей»</li>
+            </ul>
+
+            <h3>Психолог телесный практик</h3>
+            <p>Ты можешь удивиться, но в регрессию можно погружаться… даже не «закрывая» глаз в классическом смысле через телесные практики в регрессии.</p>
+            <p>Да, привычный формат — это глубокий трансовый сеанс, в котором ты видишь прошлые жизни, образы, ситуации. Но иногда — тело открывает портал первым.</p>
+
+            <p>Через телесную практику ты не идёшь «в прошлое», ты чувствуешь его прямо здесь:</p>
+            <ul class="dot-list">
+                <li>В груди — застрявшая тоска, у которой нет объяснения.</li>
+                <li>В животе — тревога, не из этой жизни.</li>
+                <li>В горле — ком слов, не сказанных десятилетиями… а может и столетиями. Или реакция на «рот закрой»?</li>
+                <li>А за тяжестью в ногах — страх быть снова «оторванной» от дома или вовсе «двигаться вперед»</li>
+            </ul>
+
+            <p>Именно через такие сигналы тело начинает подсказывать: «Слушай, там была история. Пойди, забери её. Освободи меня».</p>
+            <p>В таких сессиях мы не насилуем логикой, не торопим события. Мы дышим. Мы чувствуем. Мы наблюдаем, как за мышечным зажимом может прятаться… старая боль изгнания.</p>
+            <p>Телесные практики в регрессии работают даже без ярких «картинок», а только через прикосновение.</p>
+            <p>Главное — позволить телу говорить, довериться, расслабиться. И знаешь, что удивительно? — Ты не ищешь образы. — Они сами тебя находят.</p>
+            <p>И вот ты уже стоишь в Древнем храме. Или держишь ребёнка, которого не спасла. Или отпускаешь груз, который носила не одну жизнь. Всё — через тело.</p>
+
+            <p>Если ты читаешь это — возможно, твоя душа уже стоит у порога своего зала с алтарём. А я помогу тебе бережно и безопасно подобрать ключ от этого зала. И не обязательно начинать с гипнотранса. Можно просто прийти в телесную сессию, мягко расслабиться, и позволить телу вспомнить. Сделаем шаг?!</p>
+
+            <div class="price-block">
+                <div class="price">💰 5 000 ₽</div>
+                <p>за сеанс (60–90 минут)</p>
+                <p style="font-size: 0.9em; margin-top: 10px;">* Онлайн или офлайн — стоимость одинаковая</p>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="services.html" class="btn-back">← Назад к услугам</a>
+                <a href="questionnaire.html" class="btn-record">📝 Записаться на сеанс</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Случайности не случайны | Регрессионная терапия</p>
+        </div>
+    </footer>
+</body>
+</html>

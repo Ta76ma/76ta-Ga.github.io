@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Случайности не случайны | Регрессионная терапия</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('Главная на странице.jpg') no-repeat center center fixed;
+            background-size: contain;
+            background-color: #2d4a2d;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.35);
+            z-index: 0;
+        }
+
+        header, nav, main, footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: rgba(45, 106, 79, 0.85);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        header h1 {
+            color: white;
+            font-size: 2.2em;
+        }
+
+        header p {
+            color: #f9f6d0;
+            font-size: 1.1em;
+            margin-top: 8px;
+        }
+
+        nav {
+            background: rgba(27, 67, 50, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 12px 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #52b788;
+            color: #1b4332;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .news-feed {
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .news-feed h3 {
+            color: #f9f6d0;
+            margin-bottom: 20px;
+            border-left: 4px solid #e9c46a;
+            padding-left: 15px;
+        }
+
+        .admin-panel {
+            background: rgba(254, 250, 224, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .admin-panel h4 {
+            color: #2d6a4f;
+            margin-bottom: 15px;
+        }
+
+        .admin-panel input, .admin-panel textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+        }
+
+        .post {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .post-author {
+            font-weight: bold;
+            color: #2d6a4f;
+        }
+
+        .post-date {
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        .post-text {
+            line-height: 1.6;
+        }
+
+        .post-image {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .delete-post {
+            background: #e76f51;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .about-site {
+            background: transparent;
+            padding: 20px;
+            margin-top: 20px;
+            color: white;
+            text-shadow: 1px 1px 2px black;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .about-site h2 {
+            color: #f9f6d0;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .about-site p {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .about-site ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .about-site li {
+            background: rgba(0,0,0,0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+        }
+
+        .auth-section, .request-section {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 40px 0 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .auth-section h3, .request-section h3 {
+            color: #f9f6d0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .auth-section input, .auth-section textarea, .request-section input, .request-section textarea, .request-section select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 1em;
+        }
+
+        .request-section select option {
+            background: #2d6a4f;
+        }
+
+        .auth-section input::placeholder, .auth-section textarea::placeholder,
+        .request-section input::placeholder, .request-section textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .auth-section button, .request-section button {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 1em;
+        }
+
+        .auth-section button:hover, .request-section button:hover {
+            background: #52b788;
+        }
+
+        .user-info {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 40px 0 20px;
+            text-align: center;
+            color: white;
+            display: none;
+        }
+
+        .user-info button {
+            background: #e76f51;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            margin: 15px 0;
+            cursor: pointer;
+        }
+
+        .checkbox-label input {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+        }
+
+        footer {
+            background: rgba(27, 67, 50, 0.9);
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+            color: white;
+        }
+
+        footer a {
+            color: #f9f6d0;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            nav a { padding: 6px 12px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌌 Случайности не случайны</h1>
+        <p>Психолог-практик по Регрессионной терапии</p>
+    </header>
+
+    <nav>
+        <div class="container">
+            <a href="index.html">Главная</a>
+            <a href="services.html">Услуги</a>
+            <a href="meditations.html">Медитации</a>
+            <a href="poems.html">Стихи</a>
+            <a href="about.html">О себе</a>
+            <a href="reviews.html">Отзывы</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Лента новостей -->
+        <div class="news-feed">
+            <h3>📰 Новости и события</h3>
+            <div id="adminPanel" class="admin-panel">
+                <h4>✍️ Панель администратора</h4>
+                <input type="text" id="postTitle" placeholder="Заголовок">
+                <textarea id="postContent" rows="4" placeholder="Текст новости..."></textarea>
+                <input type="file" id="postImage" accept="image/*">
+                <button onclick="addPost()" class="btn">📤 Опубликовать</button>
+                <button onclick="logoutAdmin()" class="btn" style="background:#999;">🚪 Выйти из админки</button>
+                <button onclick="showChangePasswordModal()" class="btn" style="background:#e76f51; margin-top:10px;">🔐 Сменить пароль админа</button>
+            </div>
+            <div id="postsContainer"></div>
+        </div>
+
+        <!-- Блок "Мой подход" -->
+        <div class="about-site">
+            <h2>✨ Мой подход</h2>
+            <p>Мой подход соединяет практическую психологию, регрессию, телесную практику, психосоматику, таро-нумерологию, работу с глубинными сценариями и ченнелинг информацию.</p>
+            <p>Я не работаю через давление, страх и категоричные предсказания.<br>
+            Моя задача — не сказать вам "как правильно жить", а помочь услышать себя, увидеть скрытый сценарий и вернуть контакт со своей внутренней силой.</p>
+            <ul>
+                <li>🌿 бережность</li>
+                <li>🛡️ безопасность</li>
+                <li>⏳ уважение к вашему темпу</li>
+                <li>💬 отсутствие осуждения</li>
+                <li>🌊 глубина</li>
+                <li>🎯 практический результат</li>
+                <li>🔗 связь между Душой, телом и реальной жизнью</li>
+            </ul>
+            <p><strong>Что получает клиент после работы:</strong></p>
+            <ul>
+                <li>"я понимаю, что со мной происходит"</li>
+                <li>"я осознал(а) причину"</li>
+                <li>"я перестал(а) себя обвинять"</li>
+                <li>"я знаю, куда двигаться"</li>
+                <li>"я почувствовал(а) облегчение"</li>
+                <li>"я наконец слышу себя"</li>
+            </ul>
+            <p><strong>Это и есть начало настоящего возвращения к себе.</strong></p>
+            <button onclick="showRequestForm()" class="btn">📝 Записаться на консультацию</button>
+        </div>
+
+        <!-- Форма регистрации / входа -->
+        <div id="registerForm" class="auth-section">
+            <h3>🔐 Регистрация / Вход</h3>
+            <input type="text" id="regName" placeholder="Ваше имя">
+            <input type="email" id="regEmail" placeholder="Email">
+            <input type="password" id="regPassword" placeholder="Пароль">
+            <button onclick="register()">📝 Зарегистрироваться</button>
+            <button onclick="showLoginForm()">🔑 Уже есть аккаунт? Войти</button>
+        </div>
+
+        <div id="loginForm" class="auth-section" style="display: none;">
+            <h3>🔐 Вход</h3>
+            <input type="email" id="loginEmail" placeholder="Email">
+            <input type="password" id="loginPassword" placeholder="Пароль">
+            <button onclick="login()">🔐 Войти</button>
+            <button onclick="hideLoginForm()">← Назад к регистрации</button>
+        </div>
+
+        <div id="userInfo" class="user-info">
+            <span id="userNameDisplay"></span>
+            <button onclick="logout()">🚪 Выйти</button>
+        </div>
+
+        <!-- Анкета (заявка) с выбором услуги -->
+        <div id="requestForm" class="request-section" style="display: none;">
+            <h3>📝 Заявка на консультацию</h3>
+            <input type="text" id="requestName" placeholder="Ваше имя *" readonly>
+            <input type="email" id="requestEmail" placeholder="Email *" readonly>
+            <input type="tel" id="requestPhone" placeholder="Телефон">
+            <input type="date" id="requestBirthdate" placeholder="Дата рождения">
+            
+            <select id="requestService">
+                <option value="">-- Выберите услугу --</option>
+                <option value="Регрессия в прошлые воплощения">🌀 Регрессия в прошлые воплощения</option>
+                <option value="Прогрессия">✨ Прогрессия</option>
+                <option value="Сценарий Матрицы Души">⭐ Сценарий Матрицы Души</option>
+                <option value="Совместимость в партнёрстве">💞 Совместимость в партнёрстве</option>
+                <option value="Прогностика">🔮 Прогностика</option>
+                <option value="Access Bars®">🧠 Access Bars®</option>
+                <option value="Компенсационный дрейф">🌊 Компенсационный дрейф</option>
+                <option value="MTVSS®">⚡ MTVSS®</option>
+                <option value="Расклады Таро">🃏 Расклады Таро</option>
+            </select>
+            
+            <textarea id="requestProblem" rows="5" placeholder="Расскажите о себе и в чем проблема... *"></textarea>
+            
+            <label class="checkbox-label">
+                <input type="checkbox" id="requestConsent">
+                Я даю согласие на обработку персональных данных
+            </label>
+            
+            <button onclick="sendRequest()" class="btn">✉ Отправить заявку</button>
+            <button onclick="closeRequestForm()" class="btn" style="background:#999;">Отмена</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Случайности не случайны | Регрессионная терапия</p>
+        <p>📞 <a href="tel:+79637887523">+7 (963) 788-75-23</a> | ✉ <a href="mailto:Ketana1@mail.ru">Ketana1@mail.ru</a></p>
+    </footer>
+
+    <!-- Модальное окно смены пароля админа -->
+    <div id="passwordModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; justify-content:center; align-items:center;">
+        <div style="background:rgba(0,0,0,0.85); padding:30px; border-radius:25px; width:350px; text-align:center; border:2px solid #e9c46a;">
+            <h3 style="color:#e9c46a;">🔐 Смена пароля администратора</h3>
+            <input type="password" id="oldPassword" placeholder="Старый пароль" style="width:100%; padding:12px; margin:10px 0; border-radius:25px; border:none;">
+            <input type="password" id="newPassword" placeholder="Новый пароль" style="width:100%; padding:12px; margin:10px 0; border-radius:25px; border:none;">
+            <input type="password" id="confirmPassword" placeholder="Подтвердите пароль" style="width:100%; padding:12px; margin:10px 0; border-radius:25px; border:none;">
+            <button onclick="changeAdminPassword()" style="background:#2d6a4f; color:white; padding:10px 20px; border-radius:25px; cursor:pointer;">Сменить</button>
+            <button onclick="closePasswordModal()" style="background:#999; padding:10px 20px; border-radius:25px; cursor:pointer;">Отмена</button>
+        </div>
+    </div>
+
+    <script>
+        // Пароль администратора
+        let ADMIN_PASSWORD = localStorage.getItem('admin_password');
+        if (!ADMIN_PASSWORD) {
+            ADMIN_PASSWORD = "admin123";
+            localStorage.setItem('admin_password', ADMIN_PASSWORD);
+        }
+
+        const ADMIN_KEY = "is_admin_logged_in";
+        const STORAGE_KEY = "news_posts";
+        const USERS_KEY = "site_users";
+        const CURRENT_USER_KEY = "current_user";
+
+        let currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY) || 'null');
+
+        // ========== РЕГИСТРАЦИЯ И ВХОД ==========
+        function register() {
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            if (!name || !email || !password) { alert("Заполните все поля!"); return; }
+            let users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+            if (users.find(u => u.email === email)) { alert("Пользователь с таким email уже существует!"); return; }
+            users.push({ name, email, password, isAdmin: false });
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            alert("Регистрация успешна! Теперь войдите.");
+            showLoginForm();
+        }
+
+        function showLoginForm() {
+            document.getElementById('registerForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+        }
+
+        function hideLoginForm() {
+            document.getElementById('registerForm').style.display = 'block';
+            document.getElementById('loginForm').style.display = 'none';
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            let users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            if (!user) { alert("Неверный email или пароль!"); return; }
+            currentUser = user;
+            localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(currentUser));
+            updateUI();
+            alert(`Добро пожаловать, ${user.name}!`);
+        }
+
+        function logout() {
+            localStorage.removeItem(CURRENT_USER_KEY);
+            currentUser = null;
+            updateUI();
+            alert("Вы вышли из системы");
+        }
+
+        function updateUI() {
+            const registerForm = document.getElementById('registerForm');
+            const loginFormElem = document.getElementById('loginForm');
+            const userInfoDiv = document.getElementById('userInfo');
+            const userNameSpan = document.getElementById('userNameDisplay');
+
+            if (currentUser) {
+                registerForm.style.display = 'none';
+                loginFormElem.style.display = 'none';
+                userInfoDiv.style.display = 'block';
+                userNameSpan.innerHTML = `👤 Вы авторизованы как: ${currentUser.name} (${currentUser.email})`;
+            } else {
+                registerForm.style.display = 'block';
+                loginFormElem.style.display = 'none';
+                userInfoDiv.style.display = 'none';
+            }
+        }
+
+        // ========== АНКЕТА (ЗАЯВКА) ==========
+        function showRequestForm() {
+            if (!currentUser) {
+                alert("⚠️ Пожалуйста, зарегистрируйтесь или войдите, чтобы отправить заявку.");
+                return;
+            }
+            document.getElementById('requestForm').style.display = 'block';
+            document.getElementById('requestName').value = currentUser.name;
+            document.getElementById('requestEmail').value = currentUser.email;
+            document.getElementById('requestPhone').value = '';
+            document.getElementById('requestBirthdate').value = '';
+            document.getElementById('requestService').value = '';
+            document.getElementById('requestProblem').value = '';
+            document.getElementById('requestConsent').checked = false;
+        }
+
+        function closeRequestForm() {
+            document.getElementById('requestForm').style.display = 'none';
+        }
+
+        function sendRequest() {
+            const name = document.getElementById('requestName').value;
+            const email = document.getElementById('requestEmail').value;
+            const phone = document.getElementById('requestPhone').value;
+            const birthdate = document.getElementById('requestBirthdate').value;
+            const service = document.getElementById('requestService').value;
+            const problem = document.getElementById('requestProblem').value.trim();
+            const consent = document.getElementById('requestConsent').checked;
+
+            if (!service) { alert("Пожалуйста, выберите услугу"); return; }
+            if (!problem) { alert("Пожалуйста, расскажите о себе и проблеме"); return; }
+            if (!consent) { alert("Пожалуйста, дайте согласие на обработку персональных данных"); return; }
+
+            const form = document.createElement('form');
+            form.action = "https://formsubmit.co/Ketana1@mail.ru";
+            form.method = "POST";
+            form.style.display = "none";
+
+            const fields = [
+                { name: "Имя", value: name },
+                { name: "Email", value: email },
+                { name: "Телефон", value: phone },
+                { name: "Дата рождения", value: birthdate },
+                { name: "Услуга", value: service },
+                { name: "Рассказ о себе и проблема", value: problem },
+                { name: "Согласие на обработку ПД", value: "Да" }
+            ];
+            fields.forEach(field => {
+                const input = document.createElement('input');
+                input.name = field.name;
+                input.value = field.value;
+                form.appendChild(input);
+            });
+
+            document.body.appendChild(form);
+            form.submit();
+            alert(`Уважаемый(ая) ${name}! Ваша заявка отправлена. Мы свяжемся с вами.`);
+            closeRequestForm();
+        }
+
+        // ========== АДМИН ==========
+        function checkAdminSession() {
+            if (localStorage.getItem(ADMIN_KEY) === "true") {
+                document.getElementById('adminPanel').style.display = 'block';
+            }
+        }
+
+        function checkAdminLogin() {
+            const pass = prompt("Введите пароль администратора:");
+            if (pass === ADMIN_PASSWORD) {
+                localStorage.setItem(ADMIN_KEY, "true");
+                alert("Добро пожаловать, администратор!");
+                document.getElementById('adminPanel').style.display = 'block';
+            } else { alert("Неверный пароль!"); }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem(ADMIN_KEY);
+            document.getElementById('adminPanel').style.display = 'none';
+            alert("Вы вышли из режима администратора");
+        }
+
+        function showChangePasswordModal() {
+            if (localStorage.getItem(ADMIN_KEY) !== "true") { alert("Только администратор может менять пароль!"); return; }
+            document.getElementById('passwordModal').style.display = 'flex';
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').style.display = 'none';
+        }
+
+        function changeAdminPassword() {
+            const oldPass = document.getElementById('oldPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            if (oldPass !== ADMIN_PASSWORD) { alert("Старый пароль неверен!"); return; }
+            if (newPass.length < 4) { alert("Новый пароль минимум 4 символа!"); return; }
+            if (newPass !== confirmPass) { alert("Пароли не совпадают!"); return; }
+            ADMIN_PASSWORD = newPass;
+            localStorage.setItem('admin_password', ADMIN_PASSWORD);
+            alert("Пароль успешно изменён!");
+            closePasswordModal();
+        }
+
+        // ========== НОВОСТИ ==========
+        function addPost() {
+            if (localStorage.getItem(ADMIN_KEY) !== "true") { alert("Только администратор может публиковать новости"); return; }
+            const title = document.getElementById('postTitle').value.trim();
+            const content = document.getElementById('postContent').value.trim();
+            const imageFile = document.getElementById('postImage').files[0];
+            if (!title && !content) { alert("Введите заголовок или текст"); return; }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const newPost = { id: Date.now(), title, content, image: e.target.result || null, date: new Date().toLocaleString('ru-RU'), author: "Екатерина" };
+                let posts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                posts.unshift(newPost);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+                document.getElementById('postTitle').value = '';
+                document.getElementById('postContent').value = '';
+                document.getElementById('postImage').value = '';
+                displayPosts();
+            };
+            if (imageFile) { reader.readAsDataURL(imageFile); } else { reader.onloadend(); }
+        }
+
+        function deletePost(postId) {
+            if (localStorage.getItem(ADMIN_KEY) !== "true") { alert("Только администратор может удалять посты"); return; }
+            let posts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            posts = posts.filter(post => post.id !== postId);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+            displayPosts();
+        }
+
+        function displayPosts() {
+            const container = document.getElementById('postsContainer');
+            const posts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            const isAdmin = localStorage.getItem(ADMIN_KEY) === "true";
+            if (posts.length === 0) { container.innerHTML = '<div style="text-align:center; padding:40px;">📭 Пока нет новостей.</div>'; return; }
+            let html = '';
+            for (let post of posts) {
+                html += `<div class="post"><div class="post-header"><span class="post-author">👤 ${escapeHtml(post.author)}</span><span class="post-date">📅 ${escapeHtml(post.date)}</span>${isAdmin ? `<button class="delete-post" onclick="deletePost(${post.id})">🗑 Удалить</button>` : ''}</div>${post.title ? `<h3 style="color:#2d6a4f;">${escapeHtml(post.title)}</h3>` : ''}<div class="post-text">${escapeHtml(post.content).replace(/\n/g, '<br>')}</div>${post.image ? `<img src="${post.image}" class="post-image">` : ''}</div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // Кнопка входа для админа (плавающая)
+        const adminBtn = document.createElement('button');
+        adminBtn.textContent = '🔐 Вход для админа';
+        adminBtn.style.position = 'fixed';
+        adminBtn.style.bottom = '20px';
+        adminBtn.style.right = '20px';
+        adminBtn.style.backgroundColor = '#2d6a4f';
+        adminBtn.style.color = 'white';
+        adminBtn.style.border = 'none';
+        adminBtn.style.padding = '10px 18px';
+        adminBtn.style.borderRadius = '30px';
+        adminBtn.style.cursor = 'pointer';
+        adminBtn.style.zIndex = '1000';
+        adminBtn.onclick = checkAdminLogin;
+        document.body.appendChild(adminBtn);
+
+        updateUI();
+        checkAdminSession();
+        displayPosts();
+    </script>
+</body>
+</html>

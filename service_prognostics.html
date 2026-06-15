@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прогностика | Случайности не случайны</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('Для сайта 3.png') no-repeat center center fixed;
+            background-size: contain;
+            background-color: #2d4a2d;
+            min-height: 100vh;
+        }
+        body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.35); z-index: 0; }
+        header, nav, main, footer { position: relative; z-index: 1; }
+        header { background: rgba(45, 106, 79, 0.85); text-align: center; padding: 30px 20px; }
+        header h1 { color: white; font-size: 2.2em; }
+        header p { color: #f9f6d0; font-size: 1.1em; margin-top: 8px; }
+        nav { background: rgba(27, 67, 50, 0.9); position: sticky; top: 0; z-index: 100; }
+        nav .container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: center; flex-wrap: wrap; gap: 5px; padding: 12px 20px; }
+        nav a { color: white; text-decoration: none; padding: 10px 20px; border-radius: 30px; font-weight: bold; transition: 0.3s; }
+        nav a:hover { background-color: #52b788; color: #1b4332; }
+        main { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+        .service-detail { background: transparent; backdrop-filter: blur(2px); border-radius: 30px; padding: 40px; color: white; text-shadow: 1px 1px 2px black; }
+        .service-detail h2 { color: #f9f6d0; font-size: 2em; margin-bottom: 20px; text-align: center; }
+        .service-detail h3 { color: #e9c46a; font-size: 1.3em; margin: 25px 0 15px 0; }
+        .service-detail p { font-size: 1.05em; line-height: 1.7; margin-bottom: 15px; }
+        .service-detail ul { margin: 15px 0 15px 25px; }
+        .service-detail li { margin-bottom: 8px; }
+        .price { font-size: 1.5em; color: #e9c46a; font-weight: bold; margin: 30px 0; text-align: center; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 20px; }
+        .request-section { background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px); border-radius: 20px; padding: 25px; margin: 40px 0 20px; border: 1px solid rgba(255, 255, 255, 0.2); display: none; }
+        .request-section h3 { color: #f9f6d0; margin-bottom: 20px; text-align: center; }
+        .request-section input, .request-section textarea { width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.5); color: white; font-size: 1em; }
+        .checkbox-label { display: flex; align-items: center; gap: 10px; color: white; margin: 15px 0; cursor: pointer; }
+        .checkbox-label input { width: 20px; height: 20px; margin: 0; }
+        .btn { display: inline-block; background-color: #2d6a4f; color: white; padding: 12px 30px; border-radius: 40px; text-decoration: none; font-weight: bold; margin: 10px; transition: 0.3s; border: none; cursor: pointer; }
+        .btn:hover { background-color: #52b788; transform: scale(1.02); }
+        .btn-back { background: rgba(100, 100, 100, 0.7); }
+        footer { background: rgba(27, 67, 50, 0.9); text-align: center; padding: 25px 20px; margin-top: 40px; color: white; }
+        footer a { color: #f9f6d0; text-decoration: none; }
+        @media (max-width: 768px) { nav a { padding: 6px 12px; font-size: 12px; } .service-detail { padding: 20px; } .price { font-size: 1.2em; } }
+    </style>
+</head>
+<body>
+    <header><h1>🌌 Случайности не случайны</h1><p>Психолог-практик по Регрессионной терапии</p></header>
+    <nav><div class="container"><a href="index.html">Главная</a><a href="services.html">Услуги</a><a href="meditations.html">Медитации</a><a href="poems.html">Стихи</a><a href="about.html">О себе</a><a href="reviews.html">Отзывы</a></div></nav>
+    <main>
+        <div class="service-detail">
+            <h2>🔮 Прогностика</h2>
+            <p>Прогностика — это разбор энергий года. Это не гадание в стиле "ждите принца в четверг". Это навигация по месяцам года и определенным периодам.</p>
+            <p>Прогностика показывает, какие темы будут активны, где появятся возможности, какие сферы потребуют внимания и где важно не идти против течения.</p>
+            <h3>С какими запросами приходят</h3>
+            <ul><li>каким будет личный год;</li><li>какие задачи ждут в ближайший период;</li><li>когда лучше запускать проект;</li><li>когда заниматься отношениями;</li><li>когда отдыхать и восстанавливаться;</li><li>какие риски могут проявиться;</li><li>какие энергии поддерживают;</li><li>что важно завершить;</li><li>какой главный урок периода;</li><li>о чем будет год;</li><li>космический урок года.</li></ul>
+            <h3>Как проходит консультация</h3>
+            <p>Я смотрю вашу дату рождения, личные циклы, энергии периода, возможные точки напряжения и роста. Составляю текстовый и аудио сопровождение. После получения в течение 4х дней вы можете обратиться ко мне один раз с вопросами.</p>
+            <h3>Результат для клиента</h3>
+            <ul><li>карту периода;</li><li>понимание ключевых задач;</li><li>предупреждение о зонах риска;</li><li>рекомендации по действиям;</li><li>понимание, где не стоит торопиться;</li><li>ясность по ресурсным месяцам;</li><li>эмоциональную опору;</li><li>ощущение, что вы не идёте вслепую.</li></ul>
+            <div class="price">💰 Стоимость: 8 000 ₽</div>
+            <div style="text-align: center;"><a href="services.html" class="btn btn-back">← Назад к услугам</a><button onclick="showRequestForm()" class="btn">📝 Заказать консультацию</button></div>
+        </div>
+        <div id="requestForm" class="request-section" style="display: none;">
+            <h3>📝 Заявка на консультацию</h3>
+            <input type="text" id="requestName" placeholder="Ваше имя *" readonly><input type="email" id="requestEmail" placeholder="Email *" readonly>
+            <input type="tel" id="requestPhone" placeholder="Телефон"><input type="date" id="requestBirthdate" placeholder="Дата рождения">
+            <textarea id="requestProblem" rows="5" placeholder="Расскажите о себе и в чем проблема... *"></textarea>
+            <label class="checkbox-label"><input type="checkbox" id="requestConsent"> Я даю согласие на обработку персональных данных</label>
+            <button onclick="sendRequest()" class="btn">✉ Отправить заявку</button><button onclick="closeRequestForm()" class="btn" style="background:#999;">Отмена</button>
+        </div>
+    </main>
+    <footer><p>© 2026 Случайности не случайны | Регрессионная терапия</p><p>📞 <a href="tel:+79637887523">+7 (963) 788-75-23</a> | ✉ <a href="mailto:Ketana1@mail.ru">Ketana1@mail.ru</a></p></footer>
+    <script>
+        const CURRENT_USER_KEY = "current_user";
+        let currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY) || 'null');
+        function showRequestForm() {
+            if (!currentUser) { alert("⚠️ Пожалуйста, зарегистрируйтесь или войдите на главной странице."); window.location.href = "index.html"; return; }
+            document.getElementById('requestForm').style.display = 'block';
+            document.getElementById('requestName').value = currentUser.name;
+            document.getElementById('requestEmail').value = currentUser.email;
+            document.getElementById('requestPhone').value = '';
+            document.getElementById('requestBirthdate').value = '';
+            document.getElementById('requestProblem').value = '';
+            document.getElementById('requestConsent').checked = false;
+        }
+        function closeRequestForm() { document.getElementById('requestForm').style.display = 'none'; }
+        function sendRequest() {
+            const name = document.getElementById('requestName').value;
+            const email = document.getElementById('requestEmail').value;
+            const phone = document.getElementById('requestPhone').value;
+            const birthdate = document.getElementById('requestBirthdate').value;
+            const problem = document.getElementById('requestProblem').value.trim();
+            const consent = document.getElementById('requestConsent').checked;
+            if (!problem) { alert("Расскажите о себе и проблеме"); return; }
+            if (!consent) { alert("Дайте согласие на обработку ПД"); return; }
+            const form = document.createElement('form');
+            form.action = "https://formsubmit.co/Ketana1@mail.ru";
+            form.method = "POST";
+            form.style.display = "none";
+            const fields = [
+                { name: "Имя", value: name }, { name: "Email", value: email }, { name: "Телефон", value: phone },
+                { name: "Дата рождения", value: birthdate }, { name: "Услуга", value: "Прогностика" },
+                { name: "Рассказ о себе и проблема", value: problem }, { name: "Согласие на обработку ПД", value: "Да" }
+            ];
+            fields.forEach(field => { const input = document.createElement('input'); input.name = field.name; input.value = field.value; form.appendChild(input); });
+            document.body.appendChild(form); form.submit();
+            alert(`Уважаемый(ая) ${name}! Заявка отправлена. Мы свяжемся с вами.`);
+            closeRequestForm();
+        }
+    </script>
+</body>
+</html>

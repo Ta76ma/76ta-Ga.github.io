@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стихи | Случайности не случайны</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('Стихи1.jpg') no-repeat center center fixed;
+            background-size: contain;
+            background-color: #2d4a2d;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.35);
+            z-index: 0;
+        }
+
+        header, nav, main, footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: rgba(45, 106, 79, 0.85);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        header h1 {
+            color: white;
+            font-size: 2.2em;
+        }
+
+        header p {
+            color: #f9f6d0;
+            font-size: 1.1em;
+            margin-top: 8px;
+        }
+
+        nav {
+            background: rgba(27, 67, 50, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 12px 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #52b788;
+            color: #1b4332;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            min-height: 60vh;
+        }
+
+        h2 {
+            color: #f9f6d0;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        .upload-area {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: none;
+        }
+
+        .upload-area h3 {
+            color: #f9f6d0;
+            margin-bottom: 15px;
+        }
+
+        .upload-area p {
+            color: #f0f0f0;
+            margin: 15px 0 5px 0;
+        }
+
+        .upload-area textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin: 10px 0;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 1em;
+        }
+
+        .upload-area input[type="file"] {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 12px;
+            width: 100%;
+            margin: 5px 0;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .btn-small {
+            background: rgba(82, 183, 136, 0.8);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-small:hover {
+            background: #2d6a4f;
+        }
+
+        .poems-container {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .poems-container h3 {
+            color: #f9f6d0;
+            margin-bottom: 20px;
+            border-left: 4px solid #e9c46a;
+            padding-left: 15px;
+        }
+
+        .poem-item {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(6px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid #e9c46a;
+            color: #f5f5f5;
+        }
+
+        .poem-item strong {
+            color: #f9f6d0;
+        }
+
+        .poem-item button {
+            background: #e76f51;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 3px 10px;
+            cursor: pointer;
+            float: right;
+        }
+
+        .poem-item button:hover {
+            background: #c95a3a;
+        }
+
+        .poem-date {
+            color: #aaa;
+            font-size: 0.8em;
+            float: right;
+            margin-right: 10px;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 30px;
+            margin-top: 10px;
+        }
+
+        video {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        hr {
+            margin: 15px 0;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Футер с контактами */
+        .footer-contacts {
+            background: rgba(27, 67, 50, 0.9);
+            text-align: center;
+            padding: 25px 20px;
+            color: white;
+        }
+
+        .footer-contacts a {
+            color: #f9f6d0;
+            text-decoration: none;
+        }
+
+        .footer-contacts a:hover {
+            text-decoration: underline;
+        }
+
+        /* Копирайт в самом низу */
+        .footer-copyright {
+            background: rgba(20, 50, 35, 0.95);
+            text-align: center;
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85em;
+        }
+
+        @media (max-width: 768px) {
+            nav a { padding: 6px 12px; font-size: 12px; }
+            .poem-item button { float: none; display: inline-block; margin-top: 10px; }
+            .poem-date { float: none; display: block; margin-bottom: 5px; }
+            video { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌌 Случайности не случайны</h1>
+        <p>Психолог-практик по Регрессионной терапии</p>
+    </header>
+
+    <nav>
+        <div class="container">
+            <a href="index.html">Главная</a>
+            <a href="services.html">Услуги</a>
+            <a href="meditations.html">Медитации</a>
+            <a href="poems.html">Стихи</a>
+            <a href="about.html">О себе</a>
+            <a href="reviews.html">Отзывы</a>
+        </div>
+    </nav>
+
+    <main>
+        <h2>📜 Мои стихи</h2>
+        
+        <div id="adminPanel" class="upload-area">
+            <h3>➕ Добавить стихотворение (только для администратора)</h3>
+            
+            <p><strong>📝 Текстовый стих:</strong></p>
+            <textarea id="newPoemText" rows="5" placeholder="Введите текст стиха..."></textarea>
+            <button onclick="addTextPoem()" class="btn-small">➕ Добавить текст</button>
+            
+            <hr>
+            
+            <p><strong>🎵 Аудио (декламация стиха) .mp3, .wav, .ogg:</strong></p>
+            <input type="file" id="audioPoemInput" accept=".mp3, .wav, .ogg">
+            
+            <hr>
+            
+            <p><strong>🎥 Видео (чтение стиха) .mp4, .webm, .mov:</strong></p>
+            <input type="file" id="videoPoemInput" accept=".mp4, .webm, .mov, .avi">
+            
+            <hr>
+            
+            <p><strong>📄 Загрузить текстовый файл (.txt):</strong></p>
+            <input type="file" id="textFileInput" accept=".txt">
+        </div>
+        
+        <div id="poemsContainer" class="poems-container">
+            <h3>📚 Сборник стихов</h3>
+            <div class="poem-item">
+                <strong>✨ Мой путь</strong>
+                <span class="poem-date">пример</span>
+                <br>Тихо шепчет Душа: «Ты иди за собой...»
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер с контактами -->
+    <div class="footer-contacts">
+        <p>📞 <a href="tel:+79637887523">+7 (963) 788-75-23</a> | ✉ <a href="mailto:Ketana1@mail.ru">Ketana1@mail.ru</a></p>
+    </div>
+
+    <!-- Копирайт в самом низу -->
+    <div class="footer-copyright">
+        <p>© 2026 Случайности не случайны | Регрессионная терапия</p>
+    </div>
+
+    <script>
+        const ADMIN_PASSWORD = "admin123";
+        const ADMIN_KEY = "is_poems_admin";
+        const STORAGE_KEY = "poems_data";
+
+        let isAdmin = localStorage.getItem(ADMIN_KEY) === "true";
+
+        function checkAdminAccess() {
+            if (isAdmin) {
+                document.getElementById('adminPanel').style.display = 'block';
+            }
+        }
+
+        function addTextPoem() {
+            if (!isAdmin) { alert("Только администратор может добавлять стихи"); return; }
+            const text = document.getElementById('newPoemText').value.trim();
+            if (!text) { alert("Введите текст стиха"); return; }
+            savePoem({ type: 'text', content: text, date: new Date().toLocaleString('ru-RU') });
+            document.getElementById('newPoemText').value = '';
+        }
+
+        document.getElementById('audioPoemInput').addEventListener('change', function(e) {
+            if (!isAdmin) { alert("Только администратор может добавлять стихи"); return; }
+            const file = e.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            savePoem({ type: 'audio', url: url, filename: file.name, date: new Date().toLocaleString('ru-RU') });
+            this.value = '';
+        });
+
+        document.getElementById('videoPoemInput').addEventListener('change', function(e) {
+            if (!isAdmin) { alert("Только администратор может добавлять стихи"); return; }
+            const file = e.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            savePoem({ type: 'video', url: url, filename: file.name, date: new Date().toLocaleString('ru-RU') });
+            this.value = '';
+        });
+
+        document.getElementById('textFileInput').addEventListener('change', function(e) {
+            if (!isAdmin) { alert("Только администратор может добавлять стихи"); return; }
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                savePoem({ type: 'text', content: ev.target.result, filename: file.name, date: new Date().toLocaleString('ru-RU') });
+            };
+            reader.readAsText(file, "UTF-8");
+            this.value = '';
+        });
+
+        function savePoem(poem) {
+            let poems = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            poems.unshift(poem);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(poems));
+            displayPoems();
+        }
+
+        function deletePoem(index) {
+            if (!isAdmin) { alert("Только администратор может удалять стихи"); return; }
+            let poems = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            poems.splice(index, 1);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(poems));
+            displayPoems();
+        }
+
+        function displayPoems() {
+            const container = document.getElementById('poemsContainer');
+            let poems = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            
+            if (poems.length === 0) {
+                container.innerHTML = '<h3>📚 Сборник стихов</h3><div class="poem-item">✨ Пока нет добавленных стихов.</div>';
+                return;
+            }
+            
+            let html = '<h3>📚 Сборник стихов</h3>';
+            poems.forEach((poem, index) => {
+                if (poem.type === 'text') {
+                    html += `<div class="poem-item">
+                                <strong>📄 ${poem.filename || 'Стихотворение'}</strong>
+                                <span class="poem-date">${poem.date || ''}</span>
+                                ${isAdmin ? `<button onclick="deletePoem(${index})">🗑</button>` : ''}
+                                <br>${escapeHtml(poem.content).replace(/\n/g, '<br>')}
+                             </div>`;
+                } else if (poem.type === 'audio') {
+                    html += `<div class="poem-item">
+                                <strong>🎵 Аудио: ${poem.filename}</strong>
+                                <span class="poem-date">${poem.date || ''}</span>
+                                ${isAdmin ? `<button onclick="deletePoem(${index})">🗑</button>` : ''}
+                                <br><audio controls src="${poem.url}"></audio>
+                             </div>`;
+                } else if (poem.type === 'video') {
+                    html += `<div class="poem-item">
+                                <strong>🎥 Видео: ${poem.filename}</strong>
+                                <span class="poem-date">${poem.date || ''}</span>
+                                ${isAdmin ? `<button onclick="deletePoem(${index})">🗑</button>` : ''}
+                                <br><video controls src="${poem.url}" width="100%" style="max-width: 560px; border-radius: 12px;"></video>
+                             </div>`;
+                }
+            });
+            container.innerHTML = html;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        const adminBtn = document.createElement('button');
+        adminBtn.textContent = '🔐 Вход для админа (стихи)';
+        adminBtn.style.position = 'fixed';
+        adminBtn.style.bottom = '20px';
+        adminBtn.style.left = '20px';
+        adminBtn.style.backgroundColor = '#2d6a4f';
+        adminBtn.style.color = 'white';
+        adminBtn.style.border = 'none';
+        adminBtn.style.padding = '10px 18px';
+        adminBtn.style.borderRadius = '30px';
+        adminBtn.style.cursor = 'pointer';
+        adminBtn.style.zIndex = '1000';
+        adminBtn.onclick = () => {
+            const pass = prompt("Введите пароль администратора:");
+            if (pass === ADMIN_PASSWORD) {
+                localStorage.setItem(ADMIN_KEY, "true");
+                isAdmin = true;
+                alert("Добро пожаловать, администратор! Теперь вы можете добавлять стихи.");
+                checkAdminAccess();
+                displayPoems();
+            } else {
+                alert("Неверный пароль!");
+            }
+        };
+        document.body.appendChild(adminBtn);
+
+        checkAdminAccess();
+        displayPoems();
+    </script>
+</body>
+</html>

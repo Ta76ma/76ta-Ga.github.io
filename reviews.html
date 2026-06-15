@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы | Случайности не случайны</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('на стуле сидит.jpg') no-repeat center center fixed;
+            background-size: contain;
+            background-color: #2d4a2d;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.35);
+            z-index: 0;
+        }
+
+        header, nav, main, footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: rgba(45, 106, 79, 0.85);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        header h1 {
+            color: white;
+            font-size: 2.2em;
+        }
+
+        header p {
+            color: #f9f6d0;
+            font-size: 1.1em;
+            margin-top: 8px;
+        }
+
+        nav {
+            background: rgba(27, 67, 50, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 12px 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #52b788;
+            color: #1b4332;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            min-height: 60vh;
+        }
+
+        h2 {
+            color: #f9f6d0;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            margin-top: 50px;
+            text-align: center;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        /* Баннер статуса админа */
+        .admin-status {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            padding: 10px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-status button {
+            background: #e76f51;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        /* Форма добавления отзыва (только для авторизованных) */
+        .review-form {
+            background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: none;
+        }
+
+        .review-form h3 {
+            color: #f9f6d0;
+            margin-bottom: 15px;
+        }
+
+        .review-form input, .review-form select, .review-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+        }
+
+        .review-form input::placeholder, .review-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .review-form select option {
+            background: #2d6a4f;
+        }
+
+        /* Карточка отзыва */
+        .review-card {
+             background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(4px);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e9c46a;
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: #f9f6d0;
+            font-size: 1.1em;
+        }
+
+        .review-date {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85em;
+        }
+
+        .review-rating {
+            color: #f4a261;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            font-size: 1.05em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Ответ администратора */
+        .admin-reply {
+            background: rgba(82, 183, 136, 0.2);
+            backdrop-filter: blur(4px);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid #e9c46a;
+        }
+
+        .admin-reply strong {
+            color: #f9f6d0;
+        }
+
+        .reply-form {
+            margin-top: 15px;
+            display: none;
+        }
+
+        .reply-form textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+        }
+
+        .btn-small {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 6px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85em;
+            margin-right: 10px;
+        }
+
+        .btn-reply {
+            background: #52b788;
+        }
+
+        .btn-delete {
+            background: #e76f51;
+        }
+
+        .btn {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* Футер с контактами */
+        .footer-contacts {
+            background: rgba(27, 67, 50, 0.9);
+            text-align: center;
+            padding: 25px 20px;
+            color: white;
+        }
+
+        .footer-contacts a {
+            color: #f9f6d0;
+            text-decoration: none;
+        }
+
+        .footer-contacts a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-copyright {
+            background: rgba(20, 50, 35, 0.95);
+            text-align: center;
+            padding: 12px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85em;
+        }
+
+        @media (max-width: 768px) {
+            nav a { padding: 6px 12px; font-size: 12px; }
+            .admin-status { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌌 Случайности не случайны</h1>
+        <p>Психолог-практик по Регрессионной терапии</p>
+    </header>
+
+    <nav>
+        <div class="container">
+            <a href="index.html">Главная</a>
+            <a href="services.html">Услуги</a>
+            <a href="meditations.html">Медитации</a>
+            <a href="poems.html">Стихи</a>
+            <a href="about.html">О себе</a>
+            <a href="reviews.html">Отзывы</a>
+        </div>
+    </nav>
+
+    <main>
+        <h2>💬 Отзывы моих клиентов</h2>
+
+        <!-- Статус администратора -->
+        <div id="adminStatus" class="admin-status">
+            <span id="adminStatusText">👤 Режим: просмотр</span>
+            <div>
+                <button id="adminLoginBtn" onclick="showAdminLogin()">🔐 Войти как администратор</button>
+                <button id="adminLogoutBtn" onclick="logoutAdmin()" style="display:none; background:#999;">🚪 Выйти</button>
+            </div>
+        </div>
+
+        <!-- Форма добавления отзыва (только для авторизованных пользователей) -->
+        <div id="reviewForm" class="review-form">
+            <h3>📝 Оставить отзыв</h3>
+            <input type="text" id="reviewName" placeholder="Ваше имя *" readonly>
+            <select id="reviewRating">
+                <option value="5">★★★★★ (5) Отлично</option>
+                <option value="4">★★★★☆ (4) Хорошо</option>
+                <option value="3">★★★☆☆ (3) Средне</option>
+                <option value="2">★★☆☆☆ (2) Плохо</option>
+                <option value="1">★☆☆☆☆ (1) Очень плохо</option>
+            </select>
+            <textarea id="reviewText" rows="4" placeholder="Ваш отзыв... *"></textarea>
+            <button onclick="addReview()" class="btn">✉ Отправить отзыв</button>
+        </div>
+
+        <!-- Список отзывов -->
+        <div id="reviewsList"></div>
+    </main>
+
+    <!-- Футер с контактами -->
+    <div class="footer-contacts">
+        <p>📞 <a href="tel:+79637887523">+7 (963) 788-75-23</a> | ✉ <a href="mailto:Ketana1@mail.ru">Ketana1@mail.ru</a></p>
+    </div>
+
+    <!-- Копирайт в самом низу -->
+    <div class="footer-copyright">
+        <p>© 2026 Случайности не случайны | Регрессионная терапия</p>
+    </div>
+
+    <div id="adminModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:2000; justify-content:center; align-items:center;">
+        <div style="background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); padding:30px; border-radius:20px; width:320px; text-align:center; border:2px solid #e9c46a;">
+            <h3 style="color:#e9c46a;">🔐 Вход администратора</h3>
+            <input type="password" id="adminPass" placeholder="Введите пароль" style="width:100%; padding:12px; margin:15px 0; border-radius:25px; border:none;">
+            <button onclick="checkAdminPass()" style="background:#2d6a4f; color:white; padding:10px 25px; border-radius:25px; cursor:pointer;">Войти</button>
+            <button onclick="closeAdminModal()" style="background:#999; padding:10px 25px; border-radius:25px; cursor:pointer; margin-left:10px;">Отмена</button>
+        </div>
+    </div>
+
+    <script>
+        // Пароль администратора
+        let ADMIN_PASSWORD = localStorage.getItem('admin_password');
+        if (!ADMIN_PASSWORD) {
+            ADMIN_PASSWORD = "admin123";
+            localStorage.setItem('admin_password', ADMIN_PASSWORD);
+        }
+
+        const ADMIN_KEY = "is_reviews_admin";
+        const REVIEWS_KEY = "reviews_data";
+        const USERS_KEY = "site_users";
+        const CURRENT_USER_KEY = "current_user";
+
+        let currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY) || 'null');
+        let isAdmin = localStorage.getItem(ADMIN_KEY) === "true";
+
+        function checkAdminSession() {
+            isAdmin = localStorage.getItem(ADMIN_KEY) === "true";
+            const adminStatusText = document.getElementById('adminStatusText');
+            const adminLoginBtn = document.getElementById('adminLoginBtn');
+            const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+            
+            if (isAdmin) {
+                adminStatusText.innerHTML = "✅ Режим: администратор (можно отвечать и удалять)";
+                adminLoginBtn.style.display = "none";
+                adminLogoutBtn.style.display = "inline-block";
+            } else {
+                adminStatusText.innerHTML = "👤 Режим: просмотр";
+                adminLoginBtn.style.display = "inline-block";
+                adminLogoutBtn.style.display = "none";
+            }
+        }
+
+        function showAdminLogin() {
+            document.getElementById('adminModal').style.display = 'flex';
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').style.display = 'none';
+            document.getElementById('adminPass').value = '';
+        }
+
+        function checkAdminPass() {
+            const pass = document.getElementById('adminPass').value;
+            if (pass === ADMIN_PASSWORD) {
+                localStorage.setItem(ADMIN_KEY, "true");
+                alert("Добро пожаловать, администратор!");
+                checkAdminSession();
+                displayReviews();
+                closeAdminModal();
+            } else {
+                alert("Неверный пароль!");
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem(ADMIN_KEY);
+            alert("Вы вышли из режима администратора");
+            checkAdminSession();
+            displayReviews();
+        }
+
+        function updateUserUI() {
+            const reviewFormDiv = document.getElementById('reviewForm');
+            const nameField = document.getElementById('reviewName');
+            
+            if (currentUser) {
+                reviewFormDiv.style.display = 'block';
+                nameField.value = currentUser.name;
+                nameField.readOnly = true;
+            } else {
+                reviewFormDiv.style.display = 'none';
+            }
+        }
+
+        function addReview() {
+            if (!currentUser) {
+                alert("⚠️ Пожалуйста, зарегистрируйтесь или войдите на главной странице, чтобы оставить отзыв.");
+                window.location.href = "index.html";
+                return;
+            }
+
+            const name = document.getElementById('reviewName').value.trim();
+            const rating = document.getElementById('reviewRating').value;
+            const text = document.getElementById('reviewText').value.trim();
+
+            if (!text) {
+                alert("Пожалуйста, напишите текст отзыва");
+                return;
+            }
+
+            const newReview = {
+                id: Date.now(),
+                name: name,
+                rating: parseInt(rating),
+                text: text,
+                date: new Date().toLocaleString('ru-RU'),
+                reply: null,
+                replyDate: null
+            };
+
+            let reviews = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+            reviews.unshift(newReview);
+            localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+
+            document.getElementById('reviewText').value = '';
+            document.getElementById('reviewRating').value = '5';
+            displayReviews();
+            alert("Спасибо за отзыв!");
+        }
+
+        function addReply(reviewId) {
+            if (!isAdmin) {
+                alert("Только администратор может отвечать на отзывы");
+                return;
+            }
+            const replyText = document.getElementById(`reply_text_${reviewId}`).value.trim();
+            if (!replyText) {
+                alert("Введите текст ответа");
+                return;
+            }
+
+            let reviews = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+            const reviewIndex = reviews.findIndex(r => r.id === reviewId);
+            if (reviewIndex !== -1) {
+                reviews[reviewIndex].reply = replyText;
+                reviews[reviewIndex].replyDate = new Date().toLocaleString('ru-RU');
+                localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+                displayReviews();
+            }
+        }
+
+        function deleteReview(reviewId) {
+            if (!isAdmin) {
+                alert("Только администратор может удалять отзывы");
+                return;
+            }
+            if (confirm("Удалить этот отзыв?")) {
+                let reviews = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+                reviews = reviews.filter(r => r.id !== reviewId);
+                localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+                displayReviews();
+            }
+        }
+
+        function deleteReply(reviewId) {
+            if (!isAdmin) {
+                alert("Только администратор может удалять ответы");
+                return;
+            }
+            let reviews = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+            const reviewIndex = reviews.findIndex(r => r.id === reviewId);
+            if (reviewIndex !== -1) {
+                reviews[reviewIndex].reply = null;
+                reviews[reviewIndex].replyDate = null;
+                localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+                displayReviews();
+            }
+        }
+
+        function displayReviews() {
+            const container = document.getElementById('reviewsList');
+            let reviews = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]');
+
+            if (reviews.length === 0) {
+                container.innerHTML = '<div style="background:rgba(0,0,0,0.4); backdrop-filter:blur(6px); padding:40px; text-align:center; border-radius:20px; color:white;">📭 Пока нет отзывов. Будьте первым!</div>';
+                return;
+            }
+
+            let html = '';
+            for (let review of reviews) {
+                const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                
+                html += `<div class="review-card" id="review_${review.id}">
+                            <div class="review-header">
+                                <span class="review-author">👤 ${escapeHtml(review.name)}</span>
+                                <span class="review-date">📅 ${escapeHtml(review.date)}</span>
+                            </div>
+                            <div class="review-rating">${stars}</div>
+                            <div class="review-text">${escapeHtml(review.text).replace(/\n/g, '<br>')}</div>`;
+                
+                if (review.reply) {
+                    html += `<div class="admin-reply">
+                                <strong>🧘 Екатерина (администратор):</strong><br>
+                                ${escapeHtml(review.reply).replace(/\n/g, '<br>')}
+                                <div style="font-size:0.8em; color:rgba(255,255,255,0.6); margin-top:8px;">Ответ от: ${escapeHtml(review.replyDate)}</div>
+                                ${isAdmin ? `<button class="btn-small btn-delete" onclick="deleteReply(${review.id})" style="margin-top:10px;">🗑 Удалить ответ</button>` : ''}
+                            </div>`;
+                }
+                
+                if (isAdmin) {
+                    if (!review.reply) {
+                        html += `<div class="reply-form" id="reply_form_${review.id}" style="display:none;">
+                                    <textarea id="reply_text_${review.id}" rows="3" placeholder="Напишите ответ на отзыв..."></textarea>
+                                    <button class="btn-small" onclick="addReply(${review.id})">📝 Отправить ответ</button>
+                                    <button class="btn-small" onclick="toggleReplyForm(${review.id})">Отмена</button>
+                                </div>
+                                <div style="margin-top:10px;">
+                                    <button class="btn-small btn-reply" onclick="toggleReplyForm(${review.id})">💬 Ответить</button>
+                                    <button class="btn-small btn-delete" onclick="deleteReview(${review.id})">🗑 Удалить отзыв</button>
+                                </div>`;
+                    } else {
+                        html += `<div style="margin-top:10px;">
+                                    <button class="btn-small btn-delete" onclick="deleteReview(${review.id})">🗑 Удалить отзыв</button>
+                                </div>`;
+                    }
+                }
+                
+                html += `</div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function toggleReplyForm(reviewId) {
+            const form = document.getElementById(`reply_form_${reviewId}`);
+            if (form.style.display === 'none') {
+                form.style.display = 'block';
+            } else {
+                form.style.display = 'none';
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function refreshUser() {
+            currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY) || 'null');
+            updateUserUI();
+        }
+
+        window.addEventListener('storage', function() {
+            refreshUser();
+            checkAdminSession();
+            displayReviews();
+        });
+
+        refreshUser();
+        checkAdminSession();
+        displayReviews();
+    </script>
+</body>
+</html>
